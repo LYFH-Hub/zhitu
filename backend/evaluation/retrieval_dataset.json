@@ -1,0 +1,71 @@
+{
+  "version": "1.0",
+  "description": "Synthetic Chinese resume retrieval benchmark for reproducible local evaluation.",
+  "documents": [
+    {
+      "id": "ai-rag",
+      "content": "求职方向为 AI 应用开发。项目使用 FastAPI 构建中文知识库问答服务，将 PDF 文档切分后调用 Embedding 模型生成向量并写入 PGVector。查询阶段按照余弦距离召回相关片段，再交给大模型生成答案。为降低模型幻觉，回答必须引用检索证据，并设计问题集检查召回命中情况。使用 Redis 实现并发锁与接口限流，模型输出通过 SSE 流式返回。"
+    },
+    {
+      "id": "java-commerce",
+      "content": "求职方向为 Java 后端。校园商城项目基于 Spring Boot、MyBatis 和 MySQL，实现商品、订单、购物车与库存模块。使用 Redis 缓存热门商品，通过 Lua 脚本保证库存扣减原子性。针对重复下单设计幂等令牌，使用消息队列异步处理超时订单，并通过 JVM 日志排查一次频繁 Full GC 问题。"
+    },
+    {
+      "id": "python-api",
+      "content": "求职方向为 Python 后端。课程管理服务使用 FastAPI、SQLAlchemy 和 PostgreSQL，实现课程发布、选课与权限校验。接口采用 Pydantic 校验参数，使用 asyncio 并发调用外部服务，并通过统一异常处理中间件返回错误。编写 pytest 接口测试，使用 Alembic 管理数据库迁移，通过 Docker Compose 启动应用和数据库。"
+    },
+    {
+      "id": "frontend-dashboard",
+      "content": "求职方向为前端开发。数据看板项目使用 Vue3、TypeScript、Vite 和 Element Plus，完成路由、状态管理与接口联调。针对大列表使用虚拟滚动，使用防抖减少搜索请求，通过组件拆分复用表格和筛选逻辑。处理加载、空数据和请求失败状态，并使用响应式布局适配手机与桌面页面。"
+    },
+    {
+      "id": "software-testing",
+      "content": "求职方向为软件测试。参与校园教务系统测试，依据需求设计等价类、边界值和异常场景用例，覆盖登录、选课、退课与成绩查询。使用 Postman 完成接口测试，记录请求参数、响应和数据库结果。通过 JMeter 进行基础压力测试，使用缺陷管理流程跟踪问题并完成回归测试。"
+    },
+    {
+      "id": "test-development",
+      "content": "求职方向为测试开发。使用 Python、pytest 和 requests 搭建接口自动化框架，支持 YAML 用例、参数化、断言和测试报告。封装登录鉴权与数据库清理夹具，在 GitHub Actions 中自动运行。针对不稳定用例记录失败截图与日志，开发简单测试平台展示执行记录、通过率和失败原因。"
+    },
+    {
+      "id": "algorithm",
+      "content": "求职方向为算法与数据结构。系统学习数组、链表、栈、队列、二叉树、图和哈希表，能够分析时间复杂度与空间复杂度。练习二分查找、滑动窗口、回溯、贪心和动态规划。课程项目使用 Dijkstra 计算校园最短路径，并通过优先队列优化节点选择过程。"
+    },
+    {
+      "id": "system-design",
+      "content": "求职方向为系统设计。设计文件分享服务，将上传、元数据、权限和下载拆分为独立模块。文件存入对象存储，PostgreSQL 保存业务数据，Redis 缓存临时下载令牌。使用限流保护接口，通过唯一键保证请求幂等，设计日志、指标和链路追踪定位故障，并讨论水平扩容与数据一致性取舍。"
+    }
+  ],
+  "queries": [
+    {"query": "如何把简历文档切片并存入向量数据库？", "expected_document_id": "ai-rag"},
+    {"query": "哪个项目使用 SSE 流式返回大模型内容？", "expected_document_id": "ai-rag"},
+    {"query": "怎样通过检索证据降低大模型幻觉？", "expected_document_id": "ai-rag"},
+
+    {"query": "如何防止商城库存被超卖？", "expected_document_id": "java-commerce"},
+    {"query": "哪个项目处理了重复下单和订单幂等？", "expected_document_id": "java-commerce"},
+    {"query": "在哪里排查过 JVM Full GC？", "expected_document_id": "java-commerce"},
+
+    {"query": "哪个后端使用 Pydantic 做参数校验？", "expected_document_id": "python-api"},
+    {"query": "如何管理 FastAPI 项目的数据库版本？", "expected_document_id": "python-api"},
+    {"query": "哪个项目使用 asyncio 调用外部服务？", "expected_document_id": "python-api"},
+
+    {"query": "如何优化页面中的超长列表？", "expected_document_id": "frontend-dashboard"},
+    {"query": "哪个项目使用 Vue3 和 TypeScript？", "expected_document_id": "frontend-dashboard"},
+    {"query": "如何处理网页加载失败和空数据状态？", "expected_document_id": "frontend-dashboard"},
+
+    {"query": "选课功能应该怎样设计边界值测试？", "expected_document_id": "software-testing"},
+    {"query": "哪个经历使用 JMeter 进行了压力测试？", "expected_document_id": "software-testing"},
+    {"query": "如何进行缺陷回归和问题跟踪？", "expected_document_id": "software-testing"},
+
+    {"query": "如何使用 pytest 参数化执行 YAML 用例？", "expected_document_id": "test-development"},
+    {"query": "哪个项目把自动化测试接入 GitHub Actions？", "expected_document_id": "test-development"},
+    {"query": "测试平台如何展示通过率和失败原因？", "expected_document_id": "test-development"},
+
+    {"query": "校园最短路径使用了什么算法？", "expected_document_id": "algorithm"},
+    {"query": "如何使用优先队列优化 Dijkstra？", "expected_document_id": "algorithm"},
+    {"query": "哪个方向练习了滑动窗口和动态规划？", "expected_document_id": "algorithm"},
+
+    {"query": "文件分享系统如何生成临时下载令牌？", "expected_document_id": "system-design"},
+    {"query": "如何保证接口请求幂等并支持水平扩容？", "expected_document_id": "system-design"},
+    {"query": "哪个设计包含日志、指标和链路追踪？", "expected_document_id": "system-design"}
+  ]
+}

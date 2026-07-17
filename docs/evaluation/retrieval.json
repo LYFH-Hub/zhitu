@@ -1,0 +1,21 @@
+{
+  "dataset_version": "1.0",
+  "generated_at": "2026-07-17T01:23:29.498722+00:00",
+  "embedding_model": "text-embedding-v4",
+  "documents": 8,
+  "queries": 24,
+  "chunks": 9,
+  "chunk_size": 180,
+  "chunk_overlap": 30,
+  "metrics": {
+    "hit_at_1": 1.0,
+    "hit_at_2": 1.0,
+    "hit_at_4": 1.0,
+    "hit_at_6": 1.0,
+    "mrr": 1.0
+  },
+  "embedding_total_ms": 24383.84,
+  "retrieval_p50_ms": 0.1359,
+  "retrieval_p95_ms": 0.3992,
+  "notes": "Synthetic benchmark; cosine ranking matches the PGVector retrieval metric."
+}
